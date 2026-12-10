@@ -1,0 +1,67 @@
+# ============ 环境变量与本地配置 ============
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+
+# ============ Python ============
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ============ 数据库（SQLite）与运行时数据 ============
+# 数据库属于运行时数据，不进入版本库
+/data/
+/data/**
+/backend/data/
+/backend/data/**
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ============ 日志与备份 ============
+/logs/
+/logs/**
+/backend/logs/
+/backend/logs/**
+/backups/
+/backups/**
+/backend/backups/
+/backend/backups/**
+*.log
+*.log.*
+
+# ============ 前端 ============
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.vite/
+*.tsbuildinfo
+
+# ============ 本地临时目录 ============
+.tmp/
+
+# ============ 部署临时产物 ============
+/deploy-staging-*/
+/deploy-files.txt
+/proxyhub-update-*.tar.gz
+
+# ============ 编辑器与系统 ============
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

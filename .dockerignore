@@ -1,0 +1,22 @@
+# 根目录构建上下文（若从仓库根目录执行 docker build）时忽略的文件
+.git/
+.gitignore
+.venv/
+node_modules/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/*.py[cod]
+data/
+logs/
+backups/
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.log
+.tmp/
+.idea/
+.vscode/

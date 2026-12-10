@@ -1,0 +1,8 @@
+# 统一换行符，避免在 Windows 上把 shell 脚本改成 CRLF 导致容器内启动失败
+* text=auto eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.woff2 binary

@@ -1,0 +1,7 @@
+# 直接依赖声明见 requirements.in / requirements-dev.in，完整锁定见对应 .txt，
+# 这里只保留工具配置，避免同一份依赖出现两个来源。
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"

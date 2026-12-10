@@ -1,0 +1,9 @@
+{
+	admin 0.0.0.0:2019
+	auto_https off
+}
+
+:8080 {
+	encode zstd gzip
+	reverse_proxy frontend:80
+}

@@ -1,0 +1,53 @@
+# 新手一键安装覆盖文件。
+#
+# 首次访问统一走 gateway 的 http://服务器IP:8080。完成域名证书后，后端通过
+# Caddy Admin API 热切换到 HTTPS，并把配置写入 gateway/Caddyfile 以支持重启恢复。
+services:
+  backend:
+    build:
+      context: ${PROXYHUB_SOURCE_DIR:-.}/backend
+    environment:
+      PROXYHUB_PUBLIC_IP: ${PROXYHUB_PUBLIC_IP:-}
+      PROXYHUB_LOCAL_SSH_HOST: ${PROXYHUB_LOCAL_SSH_HOST:-host.docker.internal}
+      PROXYHUB_LOCAL_SSH_PORT: ${PROXYHUB_LOCAL_SSH_PORT:-22}
+      PROXYHUB_LOCAL_SSH_KEY_FILE: /app/bootstrap-ssh/proxyhub_ed25519
+      PROXYHUB_BOOTSTRAP_SSH_DIR: /app/bootstrap-ssh
+      PROXYHUB_GATEWAY_ADMIN_URL: http://gateway:2019
+      PROXYHUB_GATEWAY_CONFIG_FILE: /app/gateway-state/Caddyfile
+      PROXYHUB_GATEWAY_STATE_DIR: /app/gateway-state
+      PROXYHUB_GATEWAY_CERTS_DIR: /certs
+    volumes:
+      - "${PROXYHUB_HOST_CERTS_DIR:-/etc/proxyhub/certs}:/certs:ro"
+      - "${PROXYHUB_HOST_SSH_DIR:-./.ssh}:/app/bootstrap-ssh"
+      - "${PROXYHUB_HOST_GATEWAY_DIR:-./gateway}:/app/gateway-state"
+
+  gateway:
+    image: caddy:2.9-alpine
+    restart: unless-stopped
+    depends_on:
+      - frontend
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+    volumes:
+      - "${PROXYHUB_HOST_GATEWAY_DIR:-./gateway}/Caddyfile:/etc/caddy/Caddyfile:ro"
+      - "${PROXYHUB_HOST_CERTS_DIR:-/etc/proxyhub/certs}:/certs:ro"
+      - "proxyhub-caddy-data:/data"
+    logging:
+      driver: json-file
+      options:
+        max-size: ${PROXYHUB_LOG_MAX_SIZE:-10m}
+        max-file: "${PROXYHUB_LOG_MAX_FILE:-3}"
+    networks:
+      - proxyhub
+
+  frontend:
+    build:
+      context: ${PROXYHUB_SOURCE_DIR:-.}/frontend
+    ports: !reset []
+    expose:
+      - "80"
+
+volumes:
+  proxyhub-caddy-data:
